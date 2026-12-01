@@ -247,3 +247,10 @@ async def test_explain_on_stored_and_editable_queries(ds):
     assert response.status_code == 200
     assert response.json()["ok"]
     assert response.json()["explain_tree"]
+
+
+@pytest.mark.asyncio
+async def test_label_columns(ds):
+    db = ds.get_database("simonwillisonblog")
+    assert await db.label_column_for_table("blog_blogmark") == "link_title"
+    assert await db.label_column_for_table("blog_quotation") == "source"

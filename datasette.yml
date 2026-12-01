@@ -16,6 +16,11 @@ plugins:
     - ["simonwillisonblog", "blog_entry_embeddings"]
 databases:
   simonwillisonblog:
+    tables:
+      blog_blogmark:
+        label_column: link_title
+      blog_quotation:
+        label_column: source
     queries:
       recent_content:
         sql: |-
