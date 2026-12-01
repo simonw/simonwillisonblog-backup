@@ -154,6 +154,11 @@ jobs:
           sqlite-utils disable-fts simonwillisonblog.db blog_note
         fi
         sqlite-diffable load simonwillisonblog.db simonwillisonblog --replace
+        # Unique index on blog_tag.tag so Datasette uses it as a foreign key label
+        # (sqlite-diffable does not preserve indexes, so recreate it after loading)
+        sqlite-utils create-index simonwillisonblog.db blog_tag tag --unique --if-not-exists
+        # Postgres has indexes on every foreign key column, recreate those too
+        sqlite-utils index-foreign-keys simonwillisonblog.db
         sqlite-utils tables simonwillisonblog.db --counts
     - name: Extract entities
       env:
