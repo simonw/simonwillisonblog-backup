@@ -1,4 +1,4 @@
-datasette==1.0a45
+datasette==1.0a46
 packaging
 datasette-block-robots==1.1.1
 datasette-graphql==3.0a1

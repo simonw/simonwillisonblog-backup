@@ -4,7 +4,7 @@ psycopg2-binary
 sqlite-diffable
 sqlite-comprehend>=0.2.1
 sqlite-utils
-datasette==1.0a45
+datasette==1.0a46
 datasette-sqlite-regex
 datasette-publish-fly==1.4
 httpx==0.28.1
