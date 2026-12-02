@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = (
-    "blog_series", "blog_tag", "blog_quotation", "blog_entry", "blog_blogmark", "blog_note"
+    "blog_series", "blog_tag", "blog_previoustagname", "blog_quotation", "blog_entry", "blog_blogmark", "blog_note"
 )
 
 

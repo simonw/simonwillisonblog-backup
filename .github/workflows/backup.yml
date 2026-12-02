@@ -157,6 +157,7 @@ jobs:
         # Unique index on blog_tag.tag so Datasette uses it as a foreign key label
         # (sqlite-diffable does not preserve indexes, so recreate it after loading)
         sqlite-utils create-index simonwillisonblog.db blog_tag tag --unique --if-not-exists
+        sqlite-utils create-index simonwillisonblog.db blog_previoustagname previous_name --unique --if-not-exists
         # Postgres has indexes on every foreign key column, recreate those too
         sqlite-utils index-foreign-keys simonwillisonblog.db
         sqlite-utils tables simonwillisonblog.db --counts
