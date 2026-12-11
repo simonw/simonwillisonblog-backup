@@ -15,3 +15,4 @@
 [48, "2025-01-04T19:12:07+00:00", "llms-annual-review", "LLMs annual review", "Posts where I attempt to summarize the previous year (or sometimes six months) of developments in the field of Large Language Models."]
 [80, "2025-05-05T17:38:37+00:00", "llm-releases", "New releases of LLM", "Releases of [LLM](https://llm.datasette.io/), my command-line tool and Python library for interacting with Large Language Models."]
 [113, "2025-08-07T17:35:43+00:00", "gpt-5", "GPT-5", "My posts following the launch of OpenAI's GPT-5 model."]
+[146, "2026-12-11T01:33:51+00:00", "advent-2026", "Datasette Advent 2026", "Posting daily videos in December to demonstrate features added to Datasette and the wider Datasette Ecosystem over the course of 2026."]
