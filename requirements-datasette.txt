@@ -1,6 +1,7 @@
 datasette==1.0a47
 packaging
 datasette-block-robots==1.1.1
+datasette-ip-rate-limit==0.1a0
 datasette-graphql==3.0a1
 datasette-search-all==1.1.5a0
 datasette-json-html==1.0.1

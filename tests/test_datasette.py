@@ -80,6 +80,29 @@ async def test_html(ds, path):
 
 
 @pytest.mark.asyncio
+async def test_rate_limit_by_fly_client_ip(ds):
+    # Freeze the token bucket so it cannot refill during the burst.
+    ds._datasette_ip_rate_limit_state.clock = lambda: 0.0
+    headers = {"Fly-Client-IP": "203.0.113.1"}
+    for _ in range(60):
+        response = await ds.client.get(
+            "/simonwillisonblog/blog_entry/1.json", headers=headers
+        )
+        assert response.status_code == 200
+
+    path = "/simonwillisonblog/-/query.json?sql=select+1"
+    blocked = await ds.client.get(path, headers=headers)
+    assert blocked.status_code == 429
+    assert blocked.headers["retry-after"] == "60"
+
+    other = await ds.client.get(path, headers={"Fly-Client-IP": "203.0.113.2"})
+    assert other.status_code == 200
+    for exempt in ["/", "/-/static/app.css", "/simonwillisonblog.db"]:
+        response = await ds.client.get(exempt, headers=headers)
+        assert response.status_code == 200
+
+
+@pytest.mark.asyncio
 async def test_graphql_data_and_pagination(ds):
     query = "{ blog_entry(first: 2) { totalCount nodes { id title } pageInfo { hasNextPage endCursor } } }"
     response = await ds.client.get(

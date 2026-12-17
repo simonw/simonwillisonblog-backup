@@ -3,6 +3,14 @@ settings:
   truncate_cells_html: 10000
   allow_facet: false
 plugins:
+  datasette-ip-rate-limit:
+    header: Fly-Client-IP
+    rules:
+      - paths: ["/simonwillisonblog/*"]
+        methods: ["GET"]
+        window_seconds: 60
+        max_requests: 60
+        block_seconds: 60
   datasette-block-robots:
     literal: |-
       User-agent: *
